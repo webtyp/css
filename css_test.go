@@ -337,7 +337,7 @@ func TestNoUndeclaredTokensInEmittedCSS(t *testing.T) {
 		Space0, Space1, Space2, Space3, Space4, Space6, Space8, Space12,
 		RadiusSm, RadiusMd, RadiusLg, RadiusFull,
 		ShadowSm, ShadowMd, ShadowLg,
-		DurationFast, DurationBase, DurationSlow, EaseInOut,
+		DurationIntent, DurationFast, DurationBase, DurationSlow, EaseInOut, EaseOut,
 		ZBase, ZDropdown, ZSticky, ZModal, ZToast, ZTooltip,
 		BpSm, BpMd, BpLg, BpXl,
 		MaxWReadable,

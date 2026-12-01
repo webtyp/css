@@ -110,10 +110,12 @@ func defaultRoots() []item {
 		),
 		root(
 			// Motion
+			declare(DurationIntent),
 			declare(DurationFast),
 			declare(DurationBase),
 			declare(DurationSlow),
 			declare(EaseInOut),
+			declare(EaseOut),
 		),
 		root(
 			// Z-index

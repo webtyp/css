@@ -106,10 +106,12 @@ var (
 	ShadowMd = Token{Name: "--shadow-md", Dark: "0 4px 6px rgba(0, 0, 0, 0.10)"}
 	ShadowLg = Token{Name: "--shadow-lg", Dark: "0 10px 15px rgba(0, 0, 0, 0.10)"}
 
-	DurationFast = Token{Name: "--duration-fast", Dark: "150ms"}
-	DurationBase = Token{Name: "--duration-base", Dark: "250ms"}
-	DurationSlow = Token{Name: "--duration-slow", Dark: "400ms"}
-	EaseInOut    = Token{Name: "--ease-in-out", Dark: "cubic-bezier(0.4, 0,   0.2, 1)"}
+	DurationIntent = Token{Name: "--duration-intent", Dark: "150ms"}
+	DurationFast   = Token{Name: "--duration-fast", Dark: "150ms"}
+	DurationBase   = Token{Name: "--duration-base", Dark: "250ms"}
+	DurationSlow   = Token{Name: "--duration-slow", Dark: "400ms"}
+	EaseInOut      = Token{Name: "--ease-in-out", Dark: "cubic-bezier(0.4, 0,   0.2, 1)"}
+	EaseOut        = Token{Name: "--ease-out", Dark: "cubic-bezier(0,   0,   0.2, 1)"}
 
 	ZBase     = Token{Name: "--z-base", Dark: "0"}
 	ZDropdown = Token{Name: "--z-dropdown", Dark: "100"}
