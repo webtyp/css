@@ -142,7 +142,7 @@ var (
 
 	// The width every chip shares — a field's legend, a row's badge — so a
 	// column of them lines up instead of each one hugging its own text.
-	ChipWidth = Token{Name: "--chip-width", Dark: "7rem"}
+	ChipWidth = Token{Name: "--chip-width", Dark: "10rem"}
 
 	// The height every chip shares — a field's legend, a row's badge — so a
 	// chip is a box of KNOWN size instead of an emergent one. Without this the
