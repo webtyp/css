@@ -120,6 +120,7 @@ func defaultRoots() []item {
 		root(
 			// Z-index
 			declare(ZBase),
+			declare(ZChrome),
 			declare(ZDropdown),
 			declare(ZSticky),
 			declare(ZModal),

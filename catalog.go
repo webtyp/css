@@ -114,6 +114,9 @@ var (
 	EaseOut        = Token{Name: "--ease-out", Dark: "cubic-bezier(0,   0,   0.2, 1)"}
 
 	ZBase     = Token{Name: "--z-base", Dark: "0"}
+	// ZChrome is the fixed structure of a screen (a navigation rail): above
+	// the content, below everything that opens over it (menus, drawers, toasts).
+	ZChrome   = Token{Name: "--z-chrome", Dark: "50"}
 	ZDropdown = Token{Name: "--z-dropdown", Dark: "100"}
 	ZSticky   = Token{Name: "--z-sticky", Dark: "200"}
 	ZModal    = Token{Name: "--z-modal", Dark: "300"}
