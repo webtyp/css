@@ -1,5 +1,3 @@
-//go:build !wasm
-
 package css
 
 // brandRoot declares the identity palette an app reskins to become its own:

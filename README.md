@@ -71,7 +71,7 @@ The split is the key to safe theming: vocabulary is replaceable so apps can rebr
 To apply a theme or rebrand to an application, the root project exposes its own `RootCSS()`. Because `sitec` treats the `:root` block as a **single-winner slot**, the app's `RootCSS()` completely replaces the library defaults.
 
 ```go
-// config/css.go in the application (!wasm)
+// config/buildassets/css.go in the application
 import "webtyp.com/css"
 
 func RootCSS() *css.Stylesheet {

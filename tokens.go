@@ -1,5 +1,3 @@
-//go:build !wasm
-
 package css
 
 // Token is a design token: a named visual decision with a fallback value.

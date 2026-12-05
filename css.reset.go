@@ -1,5 +1,3 @@
-//go:build !wasm
-
 package css
 
 // Base framework reset and theme token bindings.

@@ -1,5 +1,3 @@
-//go:build !wasm
-
 package css
 
 import (
@@ -94,15 +92,14 @@ func TestInteractionIntensityIsLiteral(t *testing.T) {
 	}
 }
 
-// The package is build-time only: nothing here may reach a wasm binary.
-func TestPackageIsBuildTimeOnly(t *testing.T) {
-	cmd := exec.Command("go", "list", "-f", "{{len .GoFiles}}", ".")
-	cmd.Env = append(cmd.Environ(), "GOOS=js", "GOARCH=wasm")
-	out, err := cmd.CombinedOutput()
-	if err == nil {
-		t.Fatalf("css compiles for wasm (%s files); every file must be //go:build !wasm", strings.TrimSpace(string(out)))
+// The package is build-time only: it imports the marker webtyp.com/buildassets, so sitec refuses a page or edge module
+// that reaches it.
+func TestPackageIsBuildAssetsCode(t *testing.T) {
+	out, err := exec.Command("go", "list", "-f", "{{join .Imports \" \"}}", ".").CombinedOutput()
+	if err != nil {
+		t.Fatalf("go list: %v: %s", err, out)
 	}
-	if !strings.Contains(string(out), "build constraints exclude all Go files") {
-		t.Fatalf("unexpected go list failure: %s", out)
+	if !strings.Contains(" "+strings.TrimSpace(string(out))+" ", " webtyp.com/buildassets ") {
+		t.Fatalf("css must import webtyp.com/buildassets (doc.go); imports: %s", out)
 	}
 }

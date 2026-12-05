@@ -9,17 +9,16 @@ typed CSS emission engine. Stylesheets are produced **at build/SSR time**; the b
 receives plain CSS, never Go.
 
 Consumers: `webtyp/widget/style` (semantic styling API), `webtyp/sitec` (SSR asset
-registration), `webtyp/components` and `webtyp/layout` (their `//go:build !wasm`
-`css.go` files).
+registration), `webtyp/components` and `webtyp/layout` (their
+`buildassets/css.go` files).
 
 ---
 
-## 1. Build-time only — nothing reaches the WASM binary
+## 1. Build-time only — nothing ships
 
-Every `.go` file in this package carries `//go:build !wasm`. This is not an optimization,
-it is the boundary: with the tag, an import from frontend code fails to compile
-(`build constraints exclude all Go files`); without it, the cost is a silent size
-regression that depends on the linker's dead-code elimination.
+`doc.go` imports `webtyp.com/buildassets` (BUILD_DESTINATIONS D34). This is not an optimization,
+it is the boundary: `sitec` refuses a page or edge module that reaches this package and names
+the chain of imports. No file carries a build tag.
 
 - Values (`#1b5d8c`, `1rem`, `250ms`) describe CSS and are resolved when the stylesheet is
   emitted. There is nothing for the browser-side Go code to do with them.
@@ -27,12 +26,12 @@ regression that depends on the linker's dead-code elimination.
   `webtyp/widget`, which is identity-only and WASM-safe. Do not reintroduce them here.
 - Interfaces are the worst thing to leave on the WASM side: satisfying one forces method
   sets and type descriptors to survive DCE. `ValueGetter`, `NamedPair` and `AllPairs()`
-  exist solely for the contrast audit — audit code is `!wasm` code.
+  exist solely for the contrast audit — audit code is build-time code.
 - If a frontend ever needs a variable name at runtime, pass the string down from
   build-time code. Do not untag the catalog: a `Token` without its values is useless, and
   with its values it is CSS inside the binary.
 
-Guarded by `TestPackageIsBuildTimeOnly`. Under `GOOS=js` this repo's `./...` matches no
+Guarded by `TestPackageIsBuildAssetsCode`. Under `GOOS=js` this repo's `./...` matches no
 packages — a warning and exit 0. That is the expected result, not a broken suite.
 
 ## 2. A value is written once

@@ -1,5 +1,3 @@
-//go:build !wasm
-
 package css
 
 // toneRules derives theme-adapted opaque tinted background, high-contrast foreground,
