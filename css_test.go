@@ -339,7 +339,7 @@ func TestNoUndeclaredTokensInEmittedCSS(t *testing.T) {
 		ZBase, ZChrome, ZDropdown, ZSticky, ZModal, ZToast, ZTooltip,
 		BpSm, BpMd, BpLg, BpXl,
 		MaxWReadable,
-		ColumnNarrow, ColumnMedium, ColumnWide,
+		ColumnNarrow, ColumnMedium, ColumnWide, ColumnThumbnail,
 		RailNarrow, RailWide,
 		ControlHeight, ControlHeightCompact, ControlWidth, ChipWidth, ChipHeight, VeilBlur,
 		SafeTop, SafeRight, SafeBottom, SafeLeft, ViewportH,

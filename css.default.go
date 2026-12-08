@@ -141,6 +141,7 @@ func defaultRoots() []item {
 			declare(ColumnNarrow),
 			declare(ColumnMedium),
 			declare(ColumnWide),
+			declare(ColumnThumbnail),
 			// Rail widths
 			declare(RailNarrow),
 			declare(RailWide),

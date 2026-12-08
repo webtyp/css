@@ -1,14 +1,14 @@
 package css
 
 var (
-	ColorPrimary     = Token{Name: "--color-primary", Dark: "#654FF0"}
-	ColorOnPrimary   = Token{Name: "--color-on-primary", Dark: "#FFFFFF"}
-	ColorSuccess     = Token{Name: "--color-success", Dark: "#1e7a30"}
-	ColorOnSuccess   = Token{Name: "--color-on-success", Dark: "#FFFFFF"}
-	ColorDanger      = Token{Name: "--color-danger", Dark: "#ba2c0d"}
-	ColorOnDanger    = Token{Name: "--color-on-danger", Dark: "#FFFFFF"}
-	ColorAccent      = Token{Name: "--color-accent", Dark: "#e8a33d"}
-	ColorOnAccent    = Token{Name: "--color-on-accent", Dark: "#1C1C1E"}
+	ColorPrimary   = Token{Name: "--color-primary", Dark: "#654FF0"}
+	ColorOnPrimary = Token{Name: "--color-on-primary", Dark: "#FFFFFF"}
+	ColorSuccess   = Token{Name: "--color-success", Dark: "#1e7a30"}
+	ColorOnSuccess = Token{Name: "--color-on-success", Dark: "#FFFFFF"}
+	ColorDanger    = Token{Name: "--color-danger", Dark: "#ba2c0d"}
+	ColorOnDanger  = Token{Name: "--color-on-danger", Dark: "#FFFFFF"}
+	ColorAccent    = Token{Name: "--color-accent", Dark: "#e8a33d"}
+	ColorOnAccent  = Token{Name: "--color-on-accent", Dark: "#1C1C1E"}
 
 	// ColorPrimaryGradient is the second stop ColorPrimary fades into by
 	// default — see brandRoot(). An app that wants a flat solid primary
@@ -111,7 +111,7 @@ var (
 	EaseInOut      = Token{Name: "--ease-in-out", Dark: "cubic-bezier(0.4, 0,   0.2, 1)"}
 	EaseOut        = Token{Name: "--ease-out", Dark: "cubic-bezier(0,   0,   0.2, 1)"}
 
-	ZBase     = Token{Name: "--z-base", Dark: "0"}
+	ZBase = Token{Name: "--z-base", Dark: "0"}
 	// ZChrome is the fixed structure of a screen (a navigation rail): above
 	// the content, below everything that opens over it (menus, drawers, toasts).
 	ZChrome   = Token{Name: "--z-chrome", Dark: "50"}
@@ -131,6 +131,8 @@ var (
 	ColumnNarrow = Token{Name: "--column-narrow", Dark: "12rem"}
 	ColumnMedium = Token{Name: "--column-medium", Dark: "20rem"}
 	ColumnWide   = Token{Name: "--column-wide", Dark: "30rem"}
+	// A thumbnail tile: a photo or a file small enough that a row holds several.
+	ColumnThumbnail = Token{Name: "--column-thumbnail", Dark: "6rem"}
 
 	// How far a veil blurs what is behind it. A dimmed wash alone still lets
 	// the page compete for attention; softening it is what makes a dialog read
