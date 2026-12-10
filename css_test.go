@@ -325,12 +325,12 @@ func TestNoUndeclaredTokensInEmittedCSS(t *testing.T) {
 	knownTokens := map[string]bool{}
 	allTokens := []ValueGetter{
 		ColorPrimary, ColorOnPrimary, ColorSuccess, ColorOnSuccess, ColorDanger, ColorOnDanger,
-		ColorAccent, ColorOnAccent, ColorPrimaryGradient,
+		ColorAccent, ColorOnAccent, ColorWarning, ColorOnWarning, ColorPrimaryGradient,
 		ColorBackground, ColorOnBackground, ColorSurface, ColorOnSurface, ColorOutline, ColorMuted,
 		ColorSurfaceSunken, ColorSelection, ColorOnSelection,
 		ColorAccentWash, ColorAccentHover, ColorDangerWash,
 		MixHover, MixFocus, MixPress,
-		FontSans, TextXs, TextSm, TextBase, TextLg, TextXl, Text2xl,
+		FontSans, TextXs, TextSm, TextBase, TextLg, TextXl, Text2xl, TextDisplay,
 		LeadingNormal, FontWeightRegular, FontWeightMedium, FontWeightBold,
 		Space0, Space1, Space2, Space3, Space4, Space6, Space8, Space12,
 		RadiusSm, RadiusMd, RadiusLg, RadiusFull,
@@ -515,7 +515,6 @@ func TestRenderCSS_SwitchControls(t *testing.T) {
 	}
 }
 
-
 // TestDefaultLightDeclaresSchemeInStylesheet pins the declaration a static
 // page (no WASM, no JS) needs to come out light on a dark OS: it must live in
 // the stylesheet, and must yield to an explicit data-theme from a toggle.
@@ -531,5 +530,27 @@ func TestDefaultLightDeclaresSchemeInStylesheet(t *testing.T) {
 	}
 	if strings.Contains(Theme().String(), want) {
 		t.Errorf("Theme() without DefaultLight must keep following the OS")
+	}
+}
+
+func TestControlHeight_DesktopAndTouchScales(t *testing.T) {
+	root := RootCSS().String()
+	if !strings.Contains(root, "--control-height: 2.5rem;") {
+		t.Errorf("RootCSS must declare desktop --control-height: 2.5rem")
+	}
+	if !strings.Contains(root, "--control-height-compact: 2.25rem;") {
+		t.Errorf("RootCSS must declare desktop --control-height-compact: 2.25rem")
+	}
+
+	render := RenderCSS().String()
+	wantMedia := "@media " + Mobile.Query() + ", (pointer: coarse)"
+	if !strings.Contains(render, wantMedia) {
+		t.Errorf("RenderCSS missing touch/mobile density media query %q", wantMedia)
+	}
+	if !strings.Contains(render, "--control-height: 3rem;") {
+		t.Errorf("RenderCSS missing touch/mobile --control-height: 3rem")
+	}
+	if !strings.Contains(render, "--control-height-compact: 2.75rem;") {
+		t.Errorf("RenderCSS missing touch/mobile --control-height-compact: 2.75rem")
 	}
 }

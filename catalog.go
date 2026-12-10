@@ -10,6 +10,11 @@ var (
 	ColorAccent    = Token{Name: "--color-accent", Dark: "#e8a33d"}
 	ColorOnAccent  = Token{Name: "--color-on-accent", Dark: "#1C1C1E"}
 
+	// ColorWarning is the amber of "safe, but look": a deeper amber than ColorAccent, so a white figure on it stays
+	// readable in bold (3.2:1) and it never reads as the accent of a selection. ColorOnWarning is its figure.
+	ColorWarning   = Token{Name: "--color-warning", Dark: "#d97706"}
+	ColorOnWarning = Token{Name: "--color-on-warning", Dark: "#FFFFFF"}
+
 	// ColorPrimaryGradient is the second stop ColorPrimary fades into by
 	// default — see brandRoot(). An app that wants a flat solid primary
 	// calls Theme(ClearGradient(ColorPrimary)); an app that wants a
@@ -80,6 +85,9 @@ var (
 	TextLg   = Token{Name: "--text-lg", Dark: "1.25rem"}
 	TextXl   = Token{Name: "--text-xl", Dark: "1.5rem"}
 	Text2xl  = Token{Name: "--text-2xl", Dark: "2rem"}
+	// TextDisplay is a figure read from a few metres away (a counter beside a machine): about 9rem on a desktop,
+	// never wider than the screen allows.
+	TextDisplay = Token{Name: "--text-display", Dark: "clamp(4rem, 12vw, 9rem)"}
 
 	LeadingNormal     = Token{Name: "--leading-normal", Dark: "1.5"}
 	FontWeightRegular = Token{Name: "--font-weight-regular", Dark: "400"}
@@ -157,12 +165,14 @@ var (
 
 	// The height every interactive row shares — a list row, a form field —
 	// so the two read as the same rhythm instead of drifting apart.
-	ControlHeight = Token{Name: "--control-height", Dark: "3.5rem"}
+	// Desktop defaults to a dense 40px (2.5rem); mobile and coarse-pointer
+	// devices bump it to 48px (3rem) in defaultRoots() for touch ergonomics.
+	ControlHeight = Token{Name: "--control-height", Dark: "2.5rem"}
 
-	// ControlHeightCompact is the standard compact touch control height
-	// based on the industry ergonomic standard (Apple HIG / WCAG 2.2 AAA):
-	// 44px (2.75rem).
-	ControlHeightCompact = Token{Name: "--control-height-compact", Dark: "2.75rem"}
+	// ControlHeightCompact is the compact control height: 36px (2.25rem) on
+	// desktop, bumped to 44px (2.75rem, Apple HIG / WCAG 2.2 AAA touch floor)
+	// on mobile and coarse-pointer devices in defaultRoots().
+	ControlHeightCompact = Token{Name: "--control-height-compact", Dark: "2.25rem"}
 
 	// The minimum width every interactive control shares — a checkbox, a
 	// radio — so its tap target meets the touch-size floor on BOTH axes.

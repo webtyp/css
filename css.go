@@ -22,8 +22,20 @@ func RootCSS() *Stylesheet {
 // the four the widget style DSL declares. Unlayered, `svg { display: block }`
 // would beat `@layer widgets { .part { display: none } }` regardless of
 // specificity, so any component hiding an icon by state could not.
+//
+// The responsive touch/mobile control-height override sits unlayered after
+// @layer tokens so it outranks RootCSS()'s desktop :root defaults on phones
+// and coarse-pointer devices.
 func RenderCSS() *Stylesheet {
-	return NewStylesheet(layer("tokens", resetRules()...))
+	return NewStylesheet(
+		layer("tokens", resetRules()...),
+		media(Mobile.Query()+", (pointer: coarse)",
+			root(
+				decl{ControlHeight.Name, "3rem"},
+				decl{ControlHeightCompact.Name, "2.75rem"},
+			),
+		),
+	)
 }
 
 // Override is the customized override of a single Token's value.
