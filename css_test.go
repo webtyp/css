@@ -330,7 +330,7 @@ func TestNoUndeclaredTokensInEmittedCSS(t *testing.T) {
 		ColorSurfaceSunken, ColorSelection, ColorOnSelection,
 		ColorAccentWash, ColorAccentHover, ColorDangerWash,
 		MixHover, MixFocus, MixPress,
-		FontSans, TextXs, TextSm, TextBase, TextLg, TextXl, Text2xl, TextDisplay,
+		FontSans, TextXs, TextSm, TextBase, TextLg, TextXl, Text2xl, TextHero, TextDisplay,
 		LeadingNormal, FontWeightRegular, FontWeightMedium, FontWeightBold,
 		Space0, Space1, Space2, Space3, Space4, Space6, Space8, Space12,
 		RadiusSm, RadiusMd, RadiusLg, RadiusFull,

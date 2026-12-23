@@ -73,6 +73,7 @@ func defaultRoots() []item {
 			declare(TextLg),
 			declare(TextXl),
 			declare(Text2xl),
+			declare(TextHero),
 			declare(TextDisplay),
 		),
 		root(

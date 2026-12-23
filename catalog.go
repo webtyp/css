@@ -85,6 +85,8 @@ var (
 	TextLg   = Token{Name: "--text-lg", Dark: "1.25rem"}
 	TextXl   = Token{Name: "--text-xl", Dark: "1.5rem"}
 	Text2xl  = Token{Name: "--text-2xl", Dark: "2rem"}
+	// TextHero is the architectural above-the-fold hero display headline size on public websites.
+	TextHero = Token{Name: "--text-hero", Dark: "clamp(2.5rem, 5.5vw, 4.5rem)"}
 	// TextDisplay is a figure read from a few metres away (a counter beside a machine): about 9rem on a desktop,
 	// never wider than the screen allows.
 	TextDisplay = Token{Name: "--text-display", Dark: "clamp(4rem, 12vw, 9rem)"}
