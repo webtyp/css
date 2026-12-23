@@ -4,15 +4,17 @@ go 1.27.4
 
 require (
 	webtyp.com/buildassets v0.0.1
-	webtyp.com/color v0.1.21
+	webtyp.com/color v0.1.22
 	webtyp.com/fmt v1.0.3
 	webtyp.com/font v0.0.8
 )
 
 require (
-	webtyp.com/country v0.0.6 // indirect
+	webtyp.com/context v0.0.23 // indirect
+	webtyp.com/country v0.0.7 // indirect
 	webtyp.com/filetype v0.1.5 // indirect
 	webtyp.com/input v0.2.20 // indirect
-	webtyp.com/lang v0.1.25 // indirect
+	webtyp.com/js v0.1.15 // indirect
+	webtyp.com/lang v0.1.27 // indirect
 	webtyp.com/model v0.2.38 // indirect
 )
