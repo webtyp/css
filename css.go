@@ -166,6 +166,9 @@ func Theme(overrides ...Override) *Stylesheet {
 		}
 	}
 	decls = append(decls, derivedFrom(overrides)...)
+	if states := derivedStates(overrides); len(states) > 0 {
+		catalog = withRootTail(catalog, supports("not ("+ModernColorSupport+")", root(states...)))
+	}
 	if len(decls) > 0 {
 		catalog = withRootTail(catalog, root(decls...))
 	}
@@ -214,33 +217,16 @@ func withRootTail(s *Stylesheet, it item) *Stylesheet {
 	return s
 }
 
-// Hover, Focus and Press return the standard interaction-state derivation for
-// any base token: the base mixed toward the theme's contrasting extreme.
-// The mixer is light-dark(black, white) so a hover darkens on a light theme
-// and lightens on a dark one. The intensity is a token, so an app can retune
-// it with Theme(Set(MixHover, "22%")) without republishing this package.
-func Hover(t Token) string { return mixToward(t, MixHover) }
-func Focus(t Token) string { return mixToward(t, MixFocus) }
-func Press(t Token) string { return mixToward(t, MixPress) }
-
-func mixToward(t, amount Token) string {
-	return "color-mix(in oklab, " + t.NestedEnhanced() + ", light-dark(black, white) " + amount.NestedEnhanced() + ")"
-}
-
-// HoverStatic, FocusStatic and PressStatic are the browser-safe counterparts
-// of Hover/Focus/Press: t's LightValue mixed toward black by the same
-// intensity, computed once in Go instead of once per paint in the browser.
-// Callers emit this as the first of a double declaration — see
-// webtyp/widget/style — so a browser without color-mix() support (Safari <
-// 16.2) keeps it, permanently in the light theme, instead of an invalid
-// declaration.
-func HoverStatic(t Token) string { return staticMixToward(t, MixHover) }
-func FocusStatic(t Token) string { return staticMixToward(t, MixFocus) }
-func PressStatic(t Token) string { return staticMixToward(t, MixPress) }
-
-func staticMixToward(t, amount Token) string {
-	return staticMix(t.LightValue(), "#000000", parsePercent(amount.LightValue()))
-}
+// Hover, Focus and Press return the background of a widget in that state: a reference to the state property :root
+// declares for base (see stateTokens). base must be one of interactiveBases — widgetstyle's family colours; guarded
+// by widgetstyle's TestEveryFamilyHasDeclaredStates.
+//
+// The value lives in :root, not in the widget's rule, so that a Theme reaches it: a brand colour set with
+// Theme(Set(ColorPrimary, ...)) used to leave every hover, focus and press in the catalog's #654FF0, because both the
+// static fallback and the color-mix() were literals baked here at build time.
+func Hover(base Token) string { return "var(" + base.Name + stateHovered.suffix + ")" }
+func Focus(base Token) string { return "var(" + base.Name + stateFocused.suffix + ")" }
+func Press(base Token) string { return "var(" + base.Name + statePressed.suffix + ")" }
 
 // FadeStatic is the static counterpart of the color-mix(in <space>, TOKEN
 // P%, transparent) pattern used for a token faded toward transparency (e.g.

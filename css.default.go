@@ -14,11 +14,12 @@ func toneRules() []item {
 	}
 }
 
-// themeTokens are the colours whose value adapts to the theme. They are
-// declared twice: the static half here, the adaptive half inside
-// ModernColorSupport — see declare() and enhancedDecls().
+// themeTokens are the colours whose value adapts to the theme, interaction
+// states included (stateTokens). They are declared twice: the static half
+// here, the adaptive half inside ModernColorSupport — see declare() and
+// enhancedDecls().
 func themeTokens() []Token {
-	return []Token{
+	return append([]Token{
 		ColorBackground,
 		ColorOnBackground,
 		ColorSurface,
@@ -31,7 +32,7 @@ func themeTokens() []Token {
 		ColorAccentWash,
 		ColorAccentHover,
 		ColorDangerWash,
-	}
+	}, stateTokens()...)
 }
 
 // themeGroupDecls declares the theme colors' static values plus, for every

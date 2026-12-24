@@ -77,16 +77,28 @@ de la app. `withRootTail` pone los overrides al final justamente por esto.
 | `enhancedDecls(ts...)` — valor adaptativo | `dsl.go` |
 | `ModernColorSupport` — la condición | `dsl.go` |
 | Los tokens que se parten en dos | `themeTokens()` en `css.default.go` |
+| Hover, focus y press de cada color de familia (`--color-primary-hovered`…) | `stateTokens()` en `states.go` |
 | `Token.EnhancedVar()` | `tokens.go` |
 
 ## Lo que sigue siendo literal, a propósito
 
 `Token.NestedEnhanced()` **no** usa `var()` y no debe empezar a usarlo. Es para
 cuando el token es un **argumento dentro de otra** llamada `color-mix()`/
-`light-dark()` (los tokens compuestos de `catalog.go`, `mixToward` en `css.go`).
+`light-dark()` (los tokens compuestos de `catalog.go`).
 Ahí la declaración externa tiene que fallar en tiempo de *parseo* para que su
 hermana estática sobreviva; meter un `var()` dentro la haría parsear y fallar
 después, que es el caso malo de la tabla de arriba.
+
+## Hover, focus y press siguen al tema
+
+`Hover/Focus/Press(base)` devuelven `var(--<base>-hovered|-focused|-pressed)`:
+la mezcla vive en `:root`, no en la regla del widget. El valor adaptativo lee
+`var(base)` y `var(--mix-*)` y solo existe dentro de `ModernColorSupport`, donde
+el `var()` no puede envenenar nada. Un navegador sin `color-mix()` lee el valor
+estático; si el `Theme` cambia el color base (un `#hex`) o la intensidad,
+`Theme` lo recalcula dentro de `@supports not (...)`, así un navegador moderno
+nunca lo ve. Las familias son `interactiveBases` en `states.go`; widgetstyle
+verifica que cada familia suya esté ahí (`TestEveryFamilyHasDeclaredStates`).
 
 ## Tema único
 

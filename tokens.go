@@ -126,7 +126,7 @@ func (t Token) EnhancedVar() string {
 
 // NestedEnhanced is EnhancedVar's counterpart for a token used as one
 // ARGUMENT inside another light-dark()/color-mix() call (see catalog.go's
-// composed tokens, and css.go's mixToward) rather than as a declaration's
+// composed tokens) rather than as a declaration's
 // own top-level value.
 //
 // The distinction matters because the "any var() anywhere defers validity

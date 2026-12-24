@@ -213,7 +213,7 @@ func TestTheme_OverrideTakesPrecedence(t *testing.T) {
 	got := Theme(Set(ColorSurface, overrideVal)).String()
 
 	// Find all occurrences of --color-surface
-	tokenName := "--color-surface"
+	tokenName := "--color-surface:" // the declaration, not a state property or a var() that reads it
 	indices := []int{}
 	lastIdx := 0
 	for {
@@ -346,6 +346,9 @@ func TestNoUndeclaredTokensInEmittedCSS(t *testing.T) {
 		ToneColor,
 	}
 	for _, tok := range allTokens {
+		knownTokens[tok.GetName()] = true
+	}
+	for _, tok := range stateTokens() {
 		knownTokens[tok.GetName()] = true
 	}
 	// Every theme pair also declares plain light/dark half properties (see

@@ -10,7 +10,7 @@ var composedTokens = []Token{ColorSurfaceSunken, ColorSelection, ColorOnSelectio
 
 // A composed token's fallback is read as an ARGUMENT inside another
 // color-mix()/light-dark() call (see catalog.go's own construction, and
-// css.go's mixToward) or, via declare(), as a declaration's own top-level
+// another composed token) or, via declare(), as a declaration's own top-level
 // :root value — either way it must contain NO var() anywhere.
 //
 // This inverts what this test checked before EnhancedVar/NestedEnhanced
@@ -51,43 +51,33 @@ func TestComposedTokensAreDeclared(t *testing.T) {
 	}
 }
 
-// An interaction derivation must not freeze the theme direction: the mixer is
-// light-dark(black, white), never a bare black or white.
+// An interaction state must not freeze the theme direction: the mixer is light-dark(black, white), never a bare black
+// or white.
 func TestInteractionDerivationIsThemeAware(t *testing.T) {
-	for name, got := range map[string]string{
-		"Hover": Hover(ColorPrimary),
-		"Focus": Focus(ColorPrimary),
-		"Press": Press(ColorPrimary),
-	} {
-		if !strings.Contains(got, "light-dark(black, white)") {
-			t.Errorf("%s freezes the theme direction: %s", name, got)
+	for _, tok := range stateTokens() {
+		if !strings.Contains(tok.GetFallback(), "light-dark(black, white)") {
+			t.Errorf("%s freezes the theme direction: %s", tok.Name, tok.GetFallback())
 		}
 	}
 }
 
-// Hover/Focus/Press must bake their intensity as a literal, not a live
-// var() reference to --mix-hover/-focus/-press — see
-// TestComposedTokensContainNoVar for why: mixToward's whole point is a
-// color-mix() call a legacy browser can't parse, and ANY var() anywhere in
-// that declaration (even to MixHover, an always-safe static token) would
-// defer the WHOLE thing to computed-value time and break the fallback. Cost
-// accepted: Theme(Set(MixHover, ...)) does not retune these three — only
-// republishing this package's catalog default does.
-func TestInteractionIntensityIsLiteral(t *testing.T) {
-	for _, c := range []struct {
-		name string
-		got  string
-		tok  Token
-	}{
-		{"Hover", Hover(ColorPrimary), MixHover},
-		{"Focus", Focus(ColorPrimary), MixFocus},
-		{"Press", Press(ColorPrimary), MixPress},
-	} {
-		if strings.Contains(c.got, "var(") {
-			t.Errorf("%s must contain no var() anywhere: %s", c.name, c.got)
+// A state's adaptive value reads var() (that is how a Theme reaches it), so it may only ever be declared inside
+// ModernColorSupport: outside it, a browser without color-mix() would take the var() at parse time and fall to the
+// initial value instead of keeping the static one. The plain :root block holds only static values.
+func TestInteractionStatesAdaptOnlyInsideTheGuard(t *testing.T) {
+	sheet := RootCSS().String()
+	guard := strings.Index(sheet, "@supports "+ModernColorSupport)
+	if guard < 0 {
+		t.Fatal("RootCSS has no ModernColorSupport block")
+	}
+	for _, tok := range stateTokens() {
+		static := tok.Name + ": " + tok.LightValue() + ";"
+		adaptive := tok.Name + ": " + tok.GetFallback() + ";"
+		if i := strings.Index(sheet, static); i < 0 || i > guard {
+			t.Errorf("%s must be declared static before the guard: %q", tok.Name, static)
 		}
-		if !strings.Contains(c.got, c.tok.Dark) {
-			t.Errorf("%s must bake %s's literal intensity (%s): %s", c.name, c.tok.Name, c.tok.Dark, c.got)
+		if i := strings.Index(sheet, adaptive); i < guard {
+			t.Errorf("%s must be declared adaptive only inside the guard: %q", tok.Name, adaptive)
 		}
 	}
 }
