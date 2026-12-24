@@ -165,6 +165,7 @@ func Theme(overrides ...Override) *Stylesheet {
 			decls = append(decls, decl{o.token.ImageStopsVarName(), o.gradientStops})
 		}
 	}
+	decls = append(decls, derivedFrom(overrides)...)
 	if len(decls) > 0 {
 		catalog = withRootTail(catalog, root(decls...))
 	}
@@ -172,6 +173,40 @@ func Theme(overrides ...Override) *Stylesheet {
 		catalog = withRootTail(catalog, rule(selector(":root:not([data-theme])"), decl{"color-scheme", scheme}))
 	}
 	return catalog
+}
+
+// derivedFades are the catalog tokens computed from another colour (ColorSelection is ColorPrimary faded 85%): the
+// catalog bakes them from its default colours, so a Theme that sets the source colour must recompute them too.
+var derivedFades = []struct {
+	from, to Token
+	pct      float64
+}{
+	{ColorPrimary, ColorSelection, 0.85},
+	{ColorAccent, ColorAccentWash, 0.85},
+	{ColorAccent, ColorAccentHover, 0.30},
+}
+
+// derivedFrom recomputes every derived token whose source colour the overrides set as a #hex, unless the overrides
+// set that derived token themselves. Without it a brand colour changes the buttons but leaves the selection tint and
+// the accent washes in the catalog's default hue.
+func derivedFrom(overrides []Override) []decl {
+	var out []decl
+	for _, d := range derivedFades {
+		src := ""
+		explicit := false
+		for _, o := range overrides {
+			if o.token.Name == d.from.Name && len(o.value) > 0 && o.value[0] == '#' {
+				src = o.value
+			}
+			if o.token.Name == d.to.Name {
+				explicit = true
+			}
+		}
+		if src != "" && !explicit {
+			out = append(out, decl{d.to.Name, staticMix(src, "transparent", d.pct)})
+		}
+	}
+	return out
 }
 
 func withRootTail(s *Stylesheet, it item) *Stylesheet {
@@ -184,9 +219,9 @@ func withRootTail(s *Stylesheet, it item) *Stylesheet {
 // The mixer is light-dark(black, white) so a hover darkens on a light theme
 // and lightens on a dark one. The intensity is a token, so an app can retune
 // it with Theme(Set(MixHover, "22%")) without republishing this package.
-func Hover(t Token) string  { return mixToward(t, MixHover) }
-func Focus(t Token) string  { return mixToward(t, MixFocus) }
-func Press(t Token) string  { return mixToward(t, MixPress) }
+func Hover(t Token) string { return mixToward(t, MixHover) }
+func Focus(t Token) string { return mixToward(t, MixFocus) }
+func Press(t Token) string { return mixToward(t, MixPress) }
 
 func mixToward(t, amount Token) string {
 	return "color-mix(in oklab, " + t.NestedEnhanced() + ", light-dark(black, white) " + amount.NestedEnhanced() + ")"

@@ -554,3 +554,24 @@ func TestControlHeight_DesktopAndTouchScales(t *testing.T) {
 		t.Errorf("RenderCSS missing touch/mobile --control-height-compact: 2.75rem")
 	}
 }
+
+// A brand colour recolours what is derived from it: the selection tint follows ColorPrimary, the accent washes follow
+// ColorAccent, instead of staying in the catalog's default hue.
+func TestThemeRecomputesTokensDerivedFromTheColoursItSets(t *testing.T) {
+	got := Theme(Set(ColorPrimary, "#16a34a"), Set(ColorAccent, "#0284c7")).String()
+	tail := got[strings.LastIndex(got, ":root"):]
+	for _, want := range []string{
+		ColorSelection.Name + ": " + staticMix("#16a34a", "transparent", 0.85),
+		ColorAccentWash.Name + ": " + staticMix("#0284c7", "transparent", 0.85),
+		ColorAccentHover.Name + ": " + staticMix("#0284c7", "transparent", 0.30),
+	} {
+		if !strings.Contains(tail, want) {
+			t.Errorf("theme override block lacks %q\n%s", want, tail)
+		}
+	}
+	// An explicit value for a derived token wins over the recomputed one.
+	own := Theme(Set(ColorPrimary, "#16a34a"), Set(ColorSelection, "#ffeeaa")).String()
+	if strings.Contains(own[strings.LastIndex(own, ":root"):], staticMix("#16a34a", "transparent", 0.85)) {
+		t.Error("recomputed selection overrode the explicit one")
+	}
+}
