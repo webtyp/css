@@ -159,8 +159,8 @@ type NamedPair struct {
 	Min  float64
 }
 
-// AllPairs returns the 7 active functional design decision pairs for automated contrast auditing.
-// SurfaceSunken, SurfaceSelected and SurfaceDangerWash are excluded (remaining 3 of the 9 total pairs):
+// AllPairs returns the 8 active functional design decision pairs for automated contrast auditing.
+// SurfaceSunken, SurfaceSelected and SurfaceDangerWash are excluded (remaining 3 of the 11 total pairs):
 // their values are color-mix() expressions that resolveColor() cannot evaluate.
 // Evaluating color-mix(in oklab, ...) is a known gap, pending resolution in
 // webtyp.com/color (see color/docs/PLAN.md §3.3).
@@ -172,6 +172,7 @@ func AllPairs() []NamedPair {
 		{"SurfaceDanger", ColorDanger, ColorOnDanger, 4.5},
 		{"SurfaceSuccess", ColorSuccess, ColorOnSuccess, 4.5},
 		{"SurfaceAccent", ColorAccent, ColorOnAccent, 4.5},
+		{"SurfaceEditing", ColorEditing, ColorOnEditing, 4.5},
 		// A warning carries a short bold figure (a count), never running text: the 3:1 floor of WCAG 1.4.11.
 		{"SurfaceWarning", ColorWarning, ColorOnWarning, 3},
 	}

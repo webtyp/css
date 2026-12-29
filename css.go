@@ -178,6 +178,48 @@ func Theme(overrides ...Override) *Stylesheet {
 	return catalog
 }
 
+// ThemeWithin is Theme for one box of the page: the catalog and the overrides are declared on the element of class
+// box instead of :root, so a gradient or a state built from a colour token is computed again with the colour that box
+// sets (an element's own --color-primary), and the box keeps its own colour scheme whatever the page around it uses.
+// It is how an app shows a document with a theme of its own, such as the preview of a public website.
+//
+//	css.ThemeWithin(preview.WidgetName().Root(), css.DefaultLight())
+func ThemeWithin(box interface{ String() string }, overrides ...Override) *Stylesheet {
+	sel := "." + box.String()
+	items := scopedRoots(Theme(overrides...).items, sel)
+	for _, o := range overrides {
+		if o.scheme != "" {
+			items = append(items, rule(selector(sel), decl{"color-scheme", o.scheme}))
+		}
+	}
+	return NewStylesheet(items...)
+}
+
+// scopedRoots keeps the :root rules of items, also those inside a condition, moved to sel. Every other rule already
+// applies wherever its selector matches and is left to the page's own theme.
+func scopedRoots(items []item, sel string) []item {
+	var out []item
+	for _, it := range items {
+		switch v := it.(type) {
+		case ruleItem:
+			if v.sel == ":root" {
+				out = append(out, ruleItem{sel: sel, decls: v.decls})
+			}
+		case supportsItem:
+			if inner := scopedRoots(v.items, sel); len(inner) > 0 {
+				out = append(out, supportsItem{condition: v.condition, items: inner})
+			}
+		case mediaItem:
+			if inner := scopedRoots(v.items, sel); len(inner) > 0 {
+				out = append(out, mediaItem{query: v.query, items: inner})
+			}
+		case *Stylesheet:
+			out = append(out, scopedRoots(v.items, sel)...)
+		}
+	}
+	return out
+}
+
 // derivedFades are the catalog tokens computed from another colour (ColorSelection is ColorPrimary faded 85%): the
 // catalog bakes them from its default colours, so a Theme that sets the source colour must recompute them too.
 var derivedFades = []struct {

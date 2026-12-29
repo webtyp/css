@@ -18,6 +18,8 @@ func brandRoot() item {
 		declare(ColorOnAccent),
 		declare(ColorWarning),
 		declare(ColorOnWarning),
+		declare(ColorEditing),
+		declare(ColorOnEditing),
 		declare(ColorPrimaryGradient),
 	}
 	decls = append(decls, defaultGradient(ColorPrimary, "135deg", ColorPrimary, ColorPrimaryGradient)...)

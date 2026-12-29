@@ -325,7 +325,7 @@ func TestNoUndeclaredTokensInEmittedCSS(t *testing.T) {
 	knownTokens := map[string]bool{}
 	allTokens := []ValueGetter{
 		ColorPrimary, ColorOnPrimary, ColorSuccess, ColorOnSuccess, ColorDanger, ColorOnDanger,
-		ColorAccent, ColorOnAccent, ColorWarning, ColorOnWarning, ColorPrimaryGradient,
+		ColorAccent, ColorOnAccent, ColorWarning, ColorOnWarning, ColorEditing, ColorOnEditing, ColorPrimaryGradient,
 		ColorBackground, ColorOnBackground, ColorSurface, ColorOnSurface, ColorOutline, ColorMuted,
 		ColorSurfaceSunken, ColorSelection, ColorOnSelection,
 		ColorAccentWash, ColorAccentHover, ColorDangerWash,

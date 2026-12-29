@@ -182,9 +182,11 @@ func resetRules() []item {
 
 
 		// Firefox ships placeholders at opacity 0.54, so the same muted colour
-		// reads lighter there than on Chrome or Safari.
+		// reads lighter there than on Chrome or Safari. The fill is named because
+		// every surface sets it for its text, and it wins over color: without it
+		// a placeholder looks like a value somebody wrote.
 		rule(selector("::placeholder"),
-			rawRule("  opacity: 1;"),
+			rawRule("  opacity: 1;\n  -webkit-text-fill-color: "+ColorMuted.Var()+";"),
 		),
 		// Every engine renders a monospace default about 3px smaller than the
 		// surrounding text — a historical quirk of the `monospace` keyword.

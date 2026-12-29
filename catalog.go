@@ -15,6 +15,12 @@ var (
 	ColorWarning   = Token{Name: "--color-warning", Dark: "#d97706"}
 	ColorOnWarning = Token{Name: "--color-on-warning", Dark: "#FFFFFF"}
 
+	// ColorEditing is the amber that marks, over content with a theme of its own (a public site shown in its editor), the
+	// piece being edited. It is not ColorAccent on purpose: ThemeWithin sets the accent of that content, and the mark
+	// belongs to the editor. ColorOnEditing is its text.
+	ColorEditing   = Token{Name: "--color-editing", Dark: "#e8a33d"}
+	ColorOnEditing = Token{Name: "--color-on-editing", Dark: "#1C1C1E"}
+
 	// ColorPrimaryGradient is the second stop ColorPrimary fades into by
 	// default — see brandRoot(). An app that wants a flat solid primary
 	// calls Theme(ClearGradient(ColorPrimary)); an app that wants a

@@ -98,6 +98,12 @@ The app **does not** need to redeclare active layer bindings (`--color-surface`,
 
 ---
 
+### A theme for one box
+
+`css.ThemeWithin(box, overrides...)` declares the same catalog on the elements of class `box` instead of `:root`, so
+a box shows a theme of its own (the preview of a public website inside an app): gradients and states are computed again
+from the colors that box sets.
+
 ## Design Tokens
 
 Tokens are the single source of truth for all design decisions.
