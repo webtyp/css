@@ -215,9 +215,11 @@ func resetRules() []item {
 		// Author styles outrank the user agent stylesheet whatever their layer,
 		// so the display: block above silently defeats the UA's own
 		// `[hidden] { display: none }` and an <img hidden> keeps rendering.
-		// Restating the rule here is what makes the attribute work again.
+		// Restating the rule here is what makes the attribute work again. It is
+		// !important because this is the lowest layer: any part with a flow
+		// (display: flex) would otherwise show what the page marked hidden.
 		rule(selector("[hidden]"),
-			display(none),
+			rawRule("  display: none !important;"),
 		),
 		rule(selector(":root"),
 			rawRule("color-scheme: light dark;"),

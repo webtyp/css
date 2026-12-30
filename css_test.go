@@ -143,6 +143,11 @@ func TestRenderCSS_KeepsHiddenAttributeWorking(t *testing.T) {
 	if hidden < img {
 		t.Errorf("[hidden] must come after the img/svg/video rule it defends against")
 	}
+	// The reset is the lowest layer: a part with a flow (display: flex) beat a plain rule, and a site showed every
+	// notice of the year at once. In layers, !important turns the order around: the lowest wins.
+	if rule := got[hidden:]; !strings.Contains(rule[:strings.Index(rule, "}")], "display: none !important") {
+		t.Errorf("no component style may show an element marked hidden\nGot:\n%s", rule[:strings.Index(rule, "}")])
+	}
 }
 
 func TestGoldenEquivalence(t *testing.T) {
