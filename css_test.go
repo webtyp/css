@@ -583,3 +583,17 @@ func TestThemeRecomputesTokensDerivedFromTheColoursItSets(t *testing.T) {
 		t.Error("recomputed selection overrode the explicit one")
 	}
 }
+
+// The scrollbars are ours except on a touch screen, and the standard properties never reach a browser with the -webkit- form:
+// there they would switch it off and bring the wide bar back.
+func TestReset_ThinScrollbars(t *testing.T) {
+	got := RenderCSS().String()
+	for _, want := range []string{"@media not all and (pointer: coarse)", "::-webkit-scrollbar-thumb", "@supports not selector(::-webkit-scrollbar)"} {
+		if !strings.Contains(got, want) {
+			t.Errorf("reset missing %q", want)
+		}
+	}
+	if strings.Index(got, "scrollbar-width: thin") < strings.Index(got, "@supports not selector(::-webkit-scrollbar)") {
+		t.Error("scrollbar-width must be only inside the @supports")
+	}
+}

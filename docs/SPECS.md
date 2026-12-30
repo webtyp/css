@@ -264,6 +264,7 @@ two shipping engines disagree, so a part's own rules land on the same box everyw
 | `text-transform: none` on `select` | Firefox and Edge let `<select>` inherit `text-transform`; other engines do not |
 | `opacity: 1` on `::placeholder` | Firefox ships placeholders at `0.54` |
 | `font-family: monospace; font-size: 1em` on `code, kbd, samp, pre` | every engine renders the `monospace` default ~3px smaller |
+| thin, rounded `::-webkit-scrollbar`, without arrows or track, except on touch screens; `scrollbar-width: thin` only where that form does not exist (Firefox) | a desktop scrollbar takes 15px and looks different in each system and version |
 | `[hidden] { display: none }` | author styles outrank the UA stylesheet whatever their layer, so the `img, svg, video { display: block }` rule would otherwise defeat the `hidden` attribute |
 
 Checkbox and radio are deliberately excluded from the text-field rule via `:where()`:

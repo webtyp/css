@@ -8,7 +8,7 @@ package css
 // none } }` regardless of specificity, so any component hiding an icon by
 // state could not.
 func resetRules() []item {
-	return []item{
+	return append(scrollbarRules(), []item{
 		rule(selector("*, *::before, *::after"),
 			boxSizing(str("border-box")),
 		),
@@ -180,7 +180,6 @@ func resetRules() []item {
 			rawRule("  opacity: 0.5;\n  cursor: not-allowed;"),
 		),
 
-
 		// Firefox ships placeholders at opacity 0.54, so the same muted colour
 		// reads lighter there than on Chrome or Safari. The fill is named because
 		// every surface sets it for its text, and it wins over color: without it
@@ -229,6 +228,37 @@ func resetRules() []item {
 		),
 		rule(selector("[data-theme=\"dark\"]"),
 			rawRule("color-scheme: dark;"),
+		),
+	}...)
+}
+
+// scrollbarRules draw every scrollbar thin, rounded and without arrows or track: the desktop's own is 15px of grey chrome that
+// eats a narrow panel. The -webkit- form draws the same bar in every Chrome, Edge and Safari, the old ones included; Firefox
+// has only the standard properties, which Chrome must not see because there they switch the -webkit- form off.
+//
+// Not on a touch screen: a phone's scrollbar floats over the content and hides by itself, and styling it would make it take room.
+// The query excludes touch instead of asking for a mouse: a machine without one, or that does not report it, still gets the thin bar.
+func scrollbarRules() []item {
+	return []item{
+		media("not all and (pointer: coarse)",
+			rule(selector("::-webkit-scrollbar"),
+				rawRule("  width: 10px;\n  height: 10px;"),
+			),
+			// A transparent border with the fill clipped inside it: 6px are seen, 10px are grabbed.
+			rule(selector("::-webkit-scrollbar-thumb"),
+				rawRule("  background-color: "+ColorMuted.Var()+";\n  background-clip: padding-box;\n  border: 2px solid transparent;\n  border-radius: "+RadiusFull.Var()+";"),
+			),
+			rule(selector("::-webkit-scrollbar-thumb:hover, ::-webkit-scrollbar-thumb:active"),
+				rawRule("  background-color: "+ColorOnSurface.Var()+";"),
+			),
+			rule(selector("::-webkit-scrollbar-track, ::-webkit-scrollbar-corner"),
+				rawRule("  background: transparent;"),
+			),
+		),
+		supports("not selector(::-webkit-scrollbar)",
+			rule(selector("*"),
+				rawRule("  scrollbar-width: thin;\n  scrollbar-color: "+ColorMuted.Var()+" transparent;"),
+			),
 		),
 	}
 }
